@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Checkout</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=chillax@1,600,700,400,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="checkout-card" id="mainCard">
+        <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+        <h2 class="title" id="formTitle">Payment Details</h2>
+
+        <form id="checkoutForm">
+            <div id="step1">
+                <div class="payment-method-box">
+                    <div class="logo-text-wrapper">
+                        <span class="method-title">Credit Card</span>
+                        <div class="logo-group">
+                            <img src="photos/visa.png" id="visaLogo" class="card-logo">
+                            <img src="photos/master.png" id="masterLogo" class="card-logo">
+                            <img src="photos/amex.png" id="amexLogo" class="card-logo">
+                        </div>
+                    </div>
+                    <div class="status-dot"></div>
+                </div>
+                <div class="form-grid">
+                    <div class="field"><label>Nombre</label><input type="text" id="firstName" placeholder="Nombre" required></div>
+                    <div class="field"><label>Apellido</label><input type="text" id="lastName" placeholder="Apellido" required></div>
+                    <div class="field full"><label>Número de Tarjeta</label><input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" required></div>
+                    <div class="field"><label>Expiración</label><input type="text" id="exp" placeholder="MM/YY" maxlength="5" required></div>
+                    <div class="field"><label>CVV</label><input type="text" id="cvv" placeholder="123" maxlength="3" required></div>
+                </div>
+                <button type="button" class="btn-main" onclick="goToStep2()">SIGUIENTE</button>
+            </div>
+
+            <div id="step2" style="display: none;">
+                <div class="form-grid">
+                    <div class="field full"><label>País</label><select id="country" required></select></div>
+                    <div class="field"><label>Estado</label><input type="text" id="state" placeholder="Estado" required></div>
+                    <div class="field"><label>Ciudad</label><input type="text" id="city" placeholder="Ciudad" required></div>
+                    <div class="field full"><label>Dirección</label><input type="text" id="address" placeholder="Calle y número" required></div>
+                    <div class="field full"><label>Código Postal</label><input type="text" id="zip" placeholder="ZIP Code" required></div>
+                </div>
+                <button type="submit" class="btn-main" id="btnFinal">FINALIZAR PEDIDO</button>
+                <center><a href="javascript:void(0)" class="back-link" onclick="goToStep1()">Regresar</a></center>
+            </div>
+            <div id="errorMessage" class="error-alert"></div>
+        </form>
+    </div>
+
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="success-checkmark">
+                <div class="check-icon">
+                    <span class="icon-line line-tip"></span>
+                    <span class="icon-line line-long"></span>
+                    <div class="icon-circle"></div>
+                    <div class="icon-fix"></div>
+                </div>
+            </div>
+            <h2 class="modal-title">¡Proceso Finalizado!</h2>
+            <p class="modal-text">Tu pedido ha sido procesado con éxito.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>

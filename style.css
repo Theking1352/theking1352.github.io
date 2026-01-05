@@ -1,0 +1,83 @@
+:root {
+    --fuchsia: #ff0080;
+    --bg-dark: #050505;
+    --card-bg: #111111;
+    --input-bg: #1a1a1a;
+    --border: #252525;
+    --text-dim: #888888;
+    --success-green: #4caf50;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'Chillax', sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; margin: 0;
+}
+
+/* ... Estilos de tarjeta e inputs que ya tienes ... */
+.checkout-card { background: var(--card-bg); width: 420px; padding: 40px; border-radius: 28px; border: 1px solid var(--border); position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.8); }
+.progress-container { position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: #1a1a1a; }
+.progress-bar { width: 50%; height: 100%; background: var(--fuchsia); transition: width 0.4s ease; }
+.payment-method-box { background: #181818; border: 1px solid var(--border); padding: 20px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.logo-text-wrapper { display: flex; flex-direction: column; gap: 12px; }
+.method-title { font-size: 14px; font-weight: 600; color: #fff; }
+.logo-group { display: flex; gap: 10px; }
+.card-logo { height: 20px; filter: grayscale(1) opacity(0.1); transition: 0.3s ease; }
+.visa-active, .master-active, .amex-active { filter: grayscale(0) opacity(1); }
+.status-dot { width: 8px; height: 8px; background: var(--fuchsia); border-radius: 50%; box-shadow: 0 0 10px var(--fuchsia); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.field.full { grid-column: span 2; }
+label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; font-weight: 700; margin-bottom: 6px; display: block; }
+input, select { width: 100%; background: var(--input-bg); border: 1px solid var(--border); padding: 14px; border-radius: 12px; color: white; outline: none; box-sizing: border-box; font-family: 'Chillax', sans-serif; }
+.btn-main { width: 100%; background: var(--fuchsia); color: white; border: none; padding: 18px; border-radius: 16px; font-weight: 700; cursor: pointer; margin-top: 25px; font-family: 'Chillax', sans-serif; transition: 0.3s; }
+.btn-main:hover { opacity: 0.8; }
+.error-alert { color: #ff4d4d; background: rgba(255, 77, 77, 0.1); padding: 10px; border-radius: 10px; text-align: center; margin-top: 15px; display: none; }
+.back-link { color: var(--text-dim); font-size: 13px; display: block; margin-top: 15px; text-decoration: none; }
+
+/* MODAL CENTRADO */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9); display: none; justify-content: center; align-items: center;
+    z-index: 1000; backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: #111; padding: 50px; border-radius: 35px; border: 1px solid var(--border);
+    text-align: center; width: 320px;
+}
+
+/* ANIMACIÓN BONITA DEL CHECK ✅ */
+.success-checkmark { width: 80px; height: 115px; margin: 0 auto; }
+.check-icon { width: 80px; height: 80px; position: relative; border-radius: 50%; box-sizing: content-box; border: 4px solid rgba(76, 175, 80, .1); }
+.check-icon::before, .check-icon::after { content: ''; position: absolute; background: #111; }
+
+.icon-line { height: 5px; background-color: var(--success-green); display: block; border-radius: 2px; position: absolute; z-index: 10; }
+.line-tip { width: 25px; left: 14px; top: 46px; transform: rotate(45deg); animation: icon-line-tip 0.75s; }
+.line-long { width: 47px; right: 8px; top: 38px; transform: rotate(-45deg); animation: icon-line-long 0.75s; }
+
+.icon-circle { top: -4px; left: -4px; position: absolute; width: 80px; height: 80px; border-radius: 50%; border: 4px solid var(--success-green); box-sizing: content-box; z-index: 10; animation: circle-draw 0.7s; }
+
+@keyframes circle-draw {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes icon-line-tip {
+    0% { width: 0; left: 1px; top: 19px; }
+    54% { width: 0; left: 1px; top: 19px; }
+    70% { width: 50px; left: -8px; top: 37px; }
+    84% { width: 17px; left: 21px; top: 48px; }
+    100% { width: 25px; left: 14px; top: 46px; }
+}
+
+@keyframes icon-line-long {
+    0% { width: 0; right: 46px; top: 54px; }
+    65% { width: 0; right: 46px; top: 54px; }
+    84% { width: 55px; right: 0px; top: 35px; }
+    100% { width: 47px; right: 8px; top: 38px; }
+}
+
+.modal-title { font-size: 22px; font-weight: 700; margin-top: 30px; letter-spacing: -0.5px; }
+.modal-text { color: var(--text-dim); font-size: 14px; margin-top: 10px; }
